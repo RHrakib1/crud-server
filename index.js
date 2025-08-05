@@ -1,7 +1,7 @@
 const express = require('express')
 const cors = require('cors')
 const app = express();
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const port = process.env.PORT || 5000;
 
 
@@ -42,6 +42,14 @@ async function run() {
             const data = req.body
             console.log('new user', data)
             const result = await userco.insertOne(data);
+            res.send(result)
+        })
+
+        app.delete('/datauser/:id', async (req, res) => {
+            const iddata = req.params.id
+            console.log('this is deletet', iddata)
+            const quary = { _id: new ObjectId(iddata) }
+            const result = await userco.deleteOne(quary)
             res.send(result)
         })
 

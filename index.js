@@ -32,13 +32,17 @@ async function run() {
         const database = client.db("user");
         const userco = database.collection("usercollection");
 
+        app.get('/getdata', async (req, res) => {
+            const finddata = userco.find()
+            const result = await finddata.toArray()
+            res.send(result)
+        })
+
         app.post('/datauser', async (req, res) => {
             const data = req.body
             console.log('new user', data)
             const result = await userco.insertOne(data);
             res.send(result)
-
-
         })
 
 
